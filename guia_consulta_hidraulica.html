@@ -1,0 +1,401 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); }
+.container { padding: 1rem 0; }
+.section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+.section-header { padding: 10px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.section-header h2 { font-size: 15px; font-weight: 500; flex: 1; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); }
+.section-body { padding: 12px 16px; border-top: 0.5px solid var(--color-border-tertiary); display: none; }
+.section-body.open { display: block; }
+.arrow { font-size: 12px; color: var(--color-text-secondary); transition: transform 0.2s; }
+.arrow.open { transform: rotate(90deg); }
+.formula-box { background: var(--color-background-secondary); border-left: 3px solid #378ADD; border-radius: 0; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.formula-box code { font-family: var(--font-mono); font-size: 14px; display: block; color: var(--color-text-primary); }
+.formula-box small { color: var(--color-text-secondary); font-size: 12px; }
+.ref { font-size: 11px; background: #E6F1FB; color: #0C447C; padding: 2px 7px; border-radius: 4px; display: inline-block; margin: 3px 0; }
+.warn-ref { font-size: 11px; background: #FAEEDA; color: #633806; padding: 2px 7px; border-radius: 4px; display: inline-block; margin: 3px 0; }
+.green-ref { font-size: 11px; background: #EAF3DE; color: #27500A; padding: 2px 7px; border-radius: 4px; display: inline-block; margin: 3px 0; }
+.item { font-size: 13px; padding: 4px 0; line-height: 1.5; color: var(--color-text-primary); }
+.item strong { font-weight: 500; }
+.q-box { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 14px; margin: 8px 0; }
+.q-label { font-size: 11px; font-weight: 500; color: #993C1D; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.q-text { font-size: 13px; color: var(--color-text-primary); margin-bottom: 6px; line-height: 1.5; }
+.q-hint { font-size: 12px; color: var(--color-text-secondary); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.card-sm { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 13px; }
+.card-sm strong { display: block; font-size: 12px; color: var(--color-text-secondary); font-weight: 400; margin-bottom: 2px; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 10px 0; }
+h3 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+</style>
+
+<div class="container">
+
+<div style="background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 12px 16px; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+  <span style="font-size: 20px; width:20px; height:20px;">📋</span>
+  <div>
+    <p style="font-size: 15px; font-weight: 500;">Guia de consulta — Hidráulica (Arquitetura)</p>
+    <p style="font-size: 12px; color: var(--color-text-secondary);">Clique em cada seção para expandir · Referências de slide em azul</p>
+  </div>
+</div>
+
+<!-- SEÇÃO 1 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#5DCAA5;flex-shrink:0;"></div>
+    <h2>1. Propriedades dos fluidos & viscosidade</h2>
+    <span class="ref">Fluidos_Estática · slides 6–11</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item"><strong>Fluido:</strong> substância que se deforma continuamente sob força tangencial constante (não atinge equilíbrio estático).</div>
+    <div class="item">Líquido: volume definido, mas não próprio; tem superfície livre. | Gás: sem volume nem superfície próprios.</div>
+    <hr class="divider">
+    <h3>Fórmulas essenciais</h3>
+    <div class="formula-box">
+      <code>τ = F / A</code>
+      <small>tensão de cisalhamento (N/m²)</small>
+    </div>
+    <div class="formula-box">
+      <code>τ = μ · (dv/dy)</code>
+      <small>lei de Newton da viscosidade — μ = viscosidade dinâmica (absoluta)</small>
+    </div>
+    <div class="formula-box">
+      <code>τ = μ · v/ε</code>
+      <small>para pequenas distâncias ε</small>
+    </div>
+    <div class="item" style="margin-top:8px;"><strong>Fluido newtoniano:</strong> τ e taxa de deformação são proporcionais. A maioria dos fluidos de engenharia (água, ar) é newtoniana.</div>
+    <div class="item"><strong>Viscosidade cinemática:</strong> υ = μ/ρ</div>
+    <div class="item"><strong>Princípio da aderência:</strong> partículas fluidas em contato com sólido têm a velocidade da superfície (v = 0 na parede, v = V₀ na placa móvel).</div>
+    <span class="ref">Fluidos_Estática · slides 9–11</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 2 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#5DCAA5;flex-shrink:0;"></div>
+    <h2>2. Estática dos fluidos — pressão</h2>
+    <span class="ref">Fluidos_Estática · slides 4–5 · Balanc. · slide 14</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="formula-box">
+      <code>P = γ · h</code>
+      <small>P = pressão (Pa) | γ = peso específico (N/m³) | h = profundidade (m)</small>
+    </div>
+    <div class="formula-box">
+      <code>γ = ρ · g</code>
+      <small>ρ_água = 1000 kg/m³ | g = 9,81 m/s² (ou 10 em provas)</small>
+    </div>
+    <div class="item" style="margin-top:8px;"><strong>Aplicação direta:</strong> quanto mais fundo, maior a pressão. A pressão num ponto depende só da profundidade h, não da forma do recipiente.</div>
+    <span class="ref">Fluidos_Estática · slide 4 (piscina de Dubai, Burj Khalifa)</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 3 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#85B7EB;flex-shrink:0;"></div>
+    <h2>3. Cinemática dos fluidos</h2>
+    <span class="ref">Cinemática · slides 3–22</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <h3>Regimes de escoamento</h3>
+    <div class="grid2">
+      <div class="card-sm"><strong>Regime permanente</strong>Propriedades invariáveis no tempo em cada ponto. Nível constante.</div>
+      <div class="card-sm"><strong>Regime variado</strong>Condições mudam com o tempo (ex.: caixa descarga sanitária).</div>
+    </div>
+    <span class="ref">Cinemática · slides 3–5</span>
+    <hr class="divider">
+    <h3>Número de Reynolds (experimento de 1883)</h3>
+    <div class="formula-box">
+      <code>Re = ρ·v·D / μ  =  v·D / υ</code>
+      <small>ρ = massa específica | v = velocidade | D = diâmetro | μ = viscosidade dinâmica | υ = cinemática</small>
+    </div>
+    <div class="grid2" style="margin-top:6px;">
+      <div class="card-sm" style="border-left:3px solid #1D9E75;"><strong>Re &lt; 2000</strong>Laminar</div>
+      <div class="card-sm" style="border-left:3px solid #EF9F27;"><strong>2000 &lt; Re &lt; 2400</strong>Transição</div>
+    </div>
+    <div class="card-sm" style="border-left:3px solid #E24B4A;margin-top:8px;font-size:13px;"><strong>Re &gt; 2400</strong> — Turbulento</div>
+    <span class="ref">Cinemática · slide 8</span>
+    <hr class="divider">
+    <h3>Vazão e velocidade</h3>
+    <div class="formula-box">
+      <code>Q = V/t  =  v · A   (m³/s)</code>
+      <small>volume por unidade de tempo que atravessa a seção A</small>
+    </div>
+    <div class="formula-box">
+      <code>Qm = ρ · Q   (kg/s)</code>
+      <small>vazão mássica</small>
+    </div>
+    <div class="formula-box">
+      <code>QG = g · Qm   (N/s)</code>
+      <small>vazão em peso</small>
+    </div>
+    <div class="formula-box">
+      <code>Vm = (1/A) · ∫ v·dA</code>
+      <small>velocidade média — para perfil linear: Vm = V₀/2</small>
+    </div>
+    <span class="ref">Cinemática · slides 10–12 e 22</span>
+    <hr class="divider">
+    <h3>Equação da continuidade (regime permanente)</h3>
+    <div class="formula-box">
+      <code>v₁·A₁ = v₂·A₂   (fluido incompressível)</code>
+      <small>se compressível: ρ₁·v₁·A₁ = ρ₂·v₂·A₂</small>
+    </div>
+    <div class="item">Seção menor → velocidade maior. Seção maior → velocidade menor.</div>
+    <div class="item">Para junção de tubos: ΣQ_entrada = ΣQ_saída (sinal negativo para saída)</div>
+    <span class="ref">Cinemática · slides 14 e 18–19</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 4 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#EF9F27;flex-shrink:0;"></div>
+    <h2>4. Equação de Bernoulli</h2>
+    <span class="ref">Balanc. · slides 14–15</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="formula-box">
+      <code>z + v²/2g + p/ρg = constante</code>
+      <small>z = carga de elevação (energia potencial) | v²/2g = carga cinética | p/ρg = carga de pressão</small>
+    </div>
+    <div class="item" style="margin-top:8px;"><strong>Entre dois pontos:</strong></div>
+    <div class="formula-box">
+      <code>z₁ + v₁²/2g + p₁/ρg = z₂ + v₂²/2g + p₂/ρg</code>
+    </div>
+    <div class="item"><strong>Dica de resolução:</strong> identifique o ponto com pressão conhecida (ex.: saída p = p_atm → desconsidere ou zere); aplique continuidade para achar velocidade; substitua na Bernoulli.</div>
+    <span class="ref">Balanc. · slide 15 (exemplo completo com p₁ = -32.000 Pa)</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 5 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#D85A30;flex-shrink:0;"></div>
+    <h2>5. Materiais & tubulações</h2>
+    <span class="ref">Balanc. · slides 9–12 · Água Quente · slides 2–5</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <h3>Tubos para instalações gerais</h3>
+    <div class="item"><strong>PVC:</strong> mais utilizado no Brasil; resistente à corrosão; norma ABNT NBR 5647:2019.</div>
+    <div class="item"><strong>Ferro fundido:</strong> foi muito usado, substituído pela corrosão. Pode ser usado em esgotos industriais.</div>
+    <div class="item"><strong>Galvanizado:</strong> esgotos industriais; norma NBR 5580:2015.</div>
+    <div class="item"><strong>Ferro dúctil:</strong> norma NBR 15420:2006.</div>
+    <div class="item"><strong>Polietileno (PEAD):</strong> estruturas metálicas e ramal predial externo.</div>
+    <span class="ref">Balanc. · slide 9</span>
+    <hr class="divider">
+    <h3>Tubos para água quente</h3>
+    <div class="grid2">
+      <div class="card-sm"><strong>Cobre</strong>Alta durabilidade, alto custo. Inibe microrganismos. Alto coef. transferência calor → não deforma. Norma NBR 15345:2013.</div>
+      <div class="card-sm"><strong>CPVC</strong>PVC clorado resistente a calor. Custo menor que cobre. União por junta soldável (adesivo).</div>
+      <div class="card-sm"><strong>PPR</strong>Polipropileno random. Baixo/alto desempenho. Soldagem por termofusão.</div>
+      <div class="card-sm"><strong>PEX</strong>Polietileno reticulado, flexível. Menos conexões → menos vazamentos.</div>
+    </div>
+    <span class="ref">Água Quente · slides 3–5</span>
+    <hr class="divider">
+    <h3>Conexões (mudanças de direção, diâmetro, derivação)</h3>
+    <div class="item"><strong>Joelho:</strong> mudança de direção (maior perda de carga) | <strong>Curva:</strong> mudança de direção com menor perda.</div>
+    <div class="item"><strong>Bucha de redução:</strong> liga dois diâmetros diferentes | <strong>Cruzeta:</strong> ramificação em duas direções.</div>
+    <div class="item"><strong>Luva:</strong> une dois tubos iguais | <strong>Cap/Plugue:</strong> veda extremidade.</div>
+    <div class="item"><strong>Niple:</strong> negativo da luva | <strong>"T":</strong> ramificação perpendicular | <strong>Junção:</strong> ramificação c/ menor perda.</div>
+    <span class="ref">Balanc. · slides 10–11</span>
+    <hr class="divider">
+    <h3>Válvulas</h3>
+    <div class="item">Regulam/interrompem o fluxo. Materiais: bronze, aço, ferro galvanizado, latão, PVC.</div>
+    <div class="item"><strong>Registro:</strong> interrompe fluxo | <strong>Registro de pressão:</strong> regula pressão | <strong>Válvula globo:</strong> controle fino.</div>
+    <div class="item"><strong>Válvula redutora:</strong> reduz pressão | <strong>Válvula de retenção:</strong> impede refluxo | <strong>Válvula de descarga:</strong> descarrega.</div>
+    <span class="ref">Balanc. · slide 12</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 6 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#7F77DD;flex-shrink:0;"></div>
+    <h2>6. Sistemas de distribuição predial & bombas</h2>
+    <span class="ref">Bombas · slides 2–12</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item"><strong>Ramal predial:</strong> canalização que conecta rede pública ao edifício (NBR 5626).</div>
+    <div class="item"><strong>Alimentador predial:</strong> tubulação da fonte de abastecimento até o reservatório ou rede interna.</div>
+    <hr class="divider">
+    <h3>Tipos de sistemas</h3>
+    <div class="grid2">
+      <div class="card-sm"><strong>Direto</strong>Rede pública → pontos de uso, sem reservatório. Menor custo, melhor potabilidade. Risco: falta d'água imediata; pressão oscila.</div>
+      <div class="card-sm"><strong>Indireto</strong>Com reservatório (superior ou inferior). NBR 5626 recomenda este. Abastecimento por gravidade ou bombeamento.</div>
+      <div class="card-sm"><strong>Hidropneumático</strong>Sistema pressurizado. Uso apenas quando necessária pressão elevada. Totalmente dependente de energia elétrica.</div>
+      <div class="card-sm"><strong>Misto</strong>Combina dois sistemas. Permite reservatório superior menor.</div>
+    </div>
+    <span class="ref">Bombas · slides 5–8</span>
+    <hr class="divider">
+    <h3>Dimensionamento do alimentador predial</h3>
+    <div class="formula-box">
+      <code>Q_projeto ≥ CD / 86.400 (s)</code>
+      <small>CD = consumo diário (L/dia) | Q_projeto em L/s</small>
+    </div>
+    <div class="formula-box">
+      <code>D_alimentador ≥ √(4·Q_projeto / π·Vap)</code>
+      <small>0,6 &lt; Vap &lt; 1,0 m/s | D em metros | Q em m³/s</small>
+    </div>
+    <span class="ref">Bombas · slides 10–11</span>
+    <hr class="divider">
+    <h3>Bombas hidráulicas</h3>
+    <div class="item"><strong>Função:</strong> transferir energia de fonte para o líquido, promovendo o movimento.</div>
+    <div class="item"><strong>Bomba afogada:</strong> eixo abaixo do nível da água no reservatório inferior.</div>
+    <div class="item"><strong>Bomba não afogada:</strong> eixo acima do nível da água (requer cuidado com NPSH).</div>
+    <span class="ref">Bombas · slide 12</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 7 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#D4537E;flex-shrink:0;"></div>
+    <h2>7. Instalações de água quente — aquecedores</h2>
+    <span class="ref">Água Quente · slides 6–10</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <h3>Aquecedor solar</h3>
+    <div class="item">Composto por coletores solares (placas) + reservatório (boiler). Energia absorvida pelas placas → transferida via tubos de cobre (serpentinas) → aquece a água no boiler.</div>
+    <span class="ref">Água Quente · slide 6</span>
+    <hr class="divider">
+    <h3>Aquecedor a gás</h3>
+    <div class="item">Consome menos energia elétrica que o elétrico. Norma: ABNT NBR 13103:2011 (instalação a gás residencial).</div>
+    <div class="item"><strong>Checklist de instalação segura:</strong></div>
+    <div class="item">① Verificar existência de pontos para aquecedor. ② Quantos pontos de consumo. ③ Quantas pessoas moram. ④ Dimensionar aquecedor pela demanda (NBR 13103). ⑤ Dimensionar conjunto de medição de gás.</div>
+    <div class="item"><strong>Ventilação:</strong> local com ventilação constante (evitar monóxido de carbono).</div>
+    <div class="item"><strong>Local de instalação:</strong> fácil acesso, protegido de sol/chuva, parede não combustível (ex.: porcelanato).</div>
+    <span class="ref">Água Quente · slides 7–10</span>
+  </div>
+</div>
+
+<!-- SEÇÃO 8 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#888780;flex-shrink:0;"></div>
+    <h2>8. Prováveis questões da prova</h2>
+    <span class="warn-ref">leia antes de começar a prova</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-box">
+      <div class="q-label">Questão objetiva provável · conceitos</div>
+      <div class="q-text">Qual a diferença entre escoamento laminar e turbulento? Qual o parâmetro que os distingue?</div>
+      <div class="q-hint">Resposta: número de Reynolds. Re &lt;2000 laminar, &gt;2400 turbulento. Justificativa: fluido em camadas paralelas vs. mistura caótica.</div>
+      <span class="ref">Cinemática · slide 8</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão cálculo · Reynolds</div>
+      <div class="q-text">Dado diâmetro, velocidade, ρ e μ, calcule Re e classifique o escoamento.</div>
+      <div class="q-hint">Use Re = ρ·v·D/μ. Compare com 2000 e 2400. Justifique a classificação.</div>
+      <span class="ref">Cinemática · slide 9 (exercício da aorta: Re = 3300 → turbulento)</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão cálculo · continuidade</div>
+      <div class="q-text">Tubo muda de seção: A₁ e v₁ dados, achar v₂ com A₂ diferente. Ou junção com vários ramais.</div>
+      <div class="q-hint">v₁·A₁ = v₂·A₂. Para junção: soma vetorial (entrada positivo, saída negativo). Cuidado com sinal.</div>
+      <span class="ref">Cinemática · slides 15 e 19</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão cálculo · Bernoulli</div>
+      <div class="q-text">Escoamento em bocal ou tubo com variação de área e altura. Calcular pressão ou velocidade em um ponto.</div>
+      <div class="q-hint">Passo 1: continuidade para achar velocidade desconhecida. Passo 2: Bernoulli ponto a ponto. Zere p_atm ou tome como referência.</div>
+      <span class="ref">Balanc. · slide 15</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão objetiva · materiais</div>
+      <div class="q-text">Por que não se usa PVC para água quente? Qual tubo indicado para ambiente hospitalar?</div>
+      <div class="q-hint">PVC não resiste a altas T°. Para água quente: cobre (alto coef. transferência, inibe microrganismos — ideal para uso medicinal), CPVC, PPR ou PEX. Justifique com propriedades.</div>
+      <span class="ref">Água Quente · slides 2–5</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão objetiva · sistemas</div>
+      <div class="q-text">Um edifício de 10 andares deve usar qual sistema de distribuição? Por quê?</div>
+      <div class="q-hint">Indireto com bombeamento (ou hidropneumático). Pressão da rede pública insuficiente para andares altos. NBR 5626 orienta uso de sistema indireto. Hidropneumático só quando necessária pressão elevada e há gerador.</div>
+      <span class="ref">Bombas · slides 6–7</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão conceitual · materiais de esgoto</div>
+      <div class="q-text">Projeto de esgoto industrial próximo ao mar: pode usar o mesmo PVC da residência?</div>
+      <div class="q-hint">Não necessariamente. Deve-se verificar o tipo de esgoto. Indústria pode ter altas temperaturas ou substâncias que degradam o PVC. Pode ser necessário ferro fundido, galvanizado ou aço. Analise: corrosão marinha + tipo de efluente.</div>
+      <span class="ref">Balanc. · slides 2–3</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão cálculo · dimensionamento</div>
+      <div class="q-text">Consumo diário de 50.000 L/dia. Calcule a vazão de projeto e o diâmetro mínimo do alimentador predial (Vap = 0,8 m/s).</div>
+      <div class="q-hint">Q = 50000/86400 = 0,579 L/s = 5,79×10⁻⁴ m³/s. D = √(4×5,79×10⁻⁴ / π×0,8) = √(7,25×10⁻⁴/2,51) ≈ 0,017 m → arredondar para comercial.</div>
+      <span class="ref">Bombas · slides 10–11</span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Questão objetiva · viscosidade</div>
+      <div class="q-text">O que é viscosidade? O que diferencia um fluido newtoniano?</div>
+      <div class="q-hint">Viscosidade = resistência ao escoamento (dificuldade de fluir). Newtoniano: τ proporcional a dv/dy (mel vs água: mel mais viscoso, mais resistência). τ = μ·(dv/dy).</div>
+      <span class="ref">Fluidos_Estática · slides 11–12</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEÇÃO 9 - FORMULÁRIO RÁPIDO -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div style="width:10px;height:10px;border-radius:50%;background:#1D9E75;flex-shrink:0;"></div>
+    <h2>9. Formulário rápido (cola das fórmulas)</h2>
+    <span class="green-ref">use durante a prova</span>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="formula-box"><code>τ = μ·(dv/dy)</code><small>cisalhamento</small></div>
+      <div class="formula-box"><code>P = γ·h ; γ = ρ·g</code><small>pressão estática</small></div>
+      <div class="formula-box"><code>Re = ρ·v·D/μ</code><small>Reynolds</small></div>
+      <div class="formula-box"><code>Q = v·A = V/t</code><small>vazão volumétrica</small></div>
+      <div class="formula-box"><code>Qm = ρ·Q</code><small>vazão mássica</small></div>
+      <div class="formula-box"><code>QG = g·Qm</code><small>vazão em peso</small></div>
+      <div class="formula-box"><code>v₁A₁ = v₂A₂</code><small>continuidade (incomp.)</small></div>
+      <div class="formula-box"><code>Vm = V₀/2</code><small>perfil linear</small></div>
+    </div>
+    <div class="formula-box" style="margin-top:8px;">
+      <code>z₁+v₁²/2g+p₁/ρg = z₂+v₂²/2g+p₂/ρg</code>
+      <small>Bernoulli (regime permanente, sem perdas)</small>
+    </div>
+    <div class="formula-box">
+      <code>Q_proj ≥ CD/86400 | D ≥ √(4Q/π·Vap)</code>
+      <small>alimentador predial | 0,6 &lt; Vap &lt; 1,0 m/s</small>
+    </div>
+    <div style="margin-top:8px;padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary);">
+      Constantes: ρ_água = 1000 kg/m³ | g = 9,81 m/s² (ou 10 em provas) | 1 m³ = 1000 L | 1 dia = 86400 s
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(header) {
+  var body = header.nextElementSibling;
+  var arrow = header.querySelector('.arrow');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+document.querySelectorAll('.section-header')[7].click();
+</script>
